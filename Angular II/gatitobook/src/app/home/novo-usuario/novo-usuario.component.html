@@ -1,23 +1,49 @@
 <h4 class="text-center">Registre-se e mostre seu pet para o mundo !</h4>
 
-<form class="form mt-4">
+<form class="form mt-4" [formGroup]="NovoUsuarioForm" (submit)="cadastrar()">
 
   <div class="form-group">
-    <input placeholder="e-mail" class="form-control" />
+    <input placeholder="e-mail" class="form-control" formControlName="email" />
+
+    <app-mensagem mensagem="Email Obrigatório!"
+      *ngIf="NovoUsuarioForm.get('email')?.errors?.required && NovoUsuarioForm.get('email')?.touched"></app-mensagem>
+
+    <app-mensagem mensagem="Email no formato incorreto" *ngIf="NovoUsuarioForm.get('email')?.errors?.email">
+    </app-mensagem>
   </div>
 
   <div class="form-group">
-    <input type="text" class="form-control" placeholder="Nome Completo">
+    <input type="text" class="form-control" placeholder="Nome Completo" formControlName="fullname">
+    <app-mensagem mensagem="Nome Incorreto" *ngIf="NovoUsuarioForm.get('fullname')?.errors &&
+      NovoUsuarioForm.get('fullname')?.touched
+    "></app-mensagem>
   </div>
 
   <div class="form-group">
-    <input type="text" placeholder="Usuário" class="form-control">
+    <input type="text" placeholder="Usuário" formControlName="userName" class="form-control">
+
+    <app-mensagem *ngIf="
+      NovoUsuarioForm.get('userName')?.errors?.minusculo &&
+      NovoUsuarioForm.get('userName')?.touched
+    " mensagem="Usuário deve conter apenas letras em mínusculo!"></app-mensagem>
+
+    <app-mensagem
+    mensagem="usuário já Existe!"
+    *ngIf="NovoUsuarioForm.get('userName')?.errors?.usuarioExiste"
+    ></app-mensagem>
+
+
   </div>
 
   <div class="form-group">
-    <input type="password" placeholder="Senha" class="form-control">
+    <input type="password" formControlName="password" placeholder="Senha" class="form-control">
   </div>
 
   <button class="btn btn-primary btn-block">Cadastro</button>
 
 </form>
+
+<p>
+  já é um usuário?
+  <a [routerLink]="['']">Faça Login</a>
+</p>
