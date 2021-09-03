@@ -3,11 +3,15 @@
     {
       "email": "usuario1@exemplo.com",
       "password": "$2a$10$REMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMO",
+      "fullname": "Usuario Teste 1",
+      "userName": "usuario1",
       "id": 1
     },
     {
       "email": "usuario2@exemplo.com",
       "password": "$2a$10$REMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMOVEDREMO",
+      "fullname": "Usuario Teste 2",
+      "userName": "usuario2",
       "id": 2
     }
   ]

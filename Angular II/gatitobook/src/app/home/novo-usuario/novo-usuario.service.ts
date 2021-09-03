@@ -11,13 +11,11 @@ export class NovoUsuarioService {
   constructor(private http: HttpClient) { }
 
   cadastraNovoUsuario(novo: NovoUsuario) {
-    return this.http.post('http://localhost:3000/users/signup', novo)
+    return this.http.post('http://localhost:3000/users/', novo)
   }
 
   verificaUsuarioExiste(nome: string) {
-
-    console.log( this.http.get(`http://localhost:3000/users?id=${parseInt(nome)}`))
-    return new Observable();
+    return this.http.get(`http://localhost:3000/users?userName=${nome}`)
   }
 
 }

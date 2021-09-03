@@ -37,6 +37,10 @@
 
   <div class="form-group">
     <input type="password" formControlName="password" placeholder="Senha" class="form-control">
+    <app-mensagem
+    *ngIf="NovoUsuarioForm.errors?.senhaIgualUsuario"
+    mensagem = "Senha deve ser diferente do usuário"
+    ></app-mensagem>
   </div>
 
   <button class="btn btn-primary btn-block">Cadastro</button>

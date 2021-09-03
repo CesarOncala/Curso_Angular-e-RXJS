@@ -20,7 +20,6 @@ export class LoginComponent implements OnInit {
   login() {
 
     this.authService.autenticar(this.user, this.password).subscribe(result=>{
-        console.log(result);
 
         // this.router.navigateByUrl("animais")
         this.router.navigate(["animais"])
