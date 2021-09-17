@@ -1,0 +1,14 @@
+<div class="bg-white border" *ngIf="animal$ | async as animal">
+  <div class="row">
+    <div class="col-lg-8 ">
+        <app-animal [url]="animal[0].url"
+        [descricao]="animal[0].description"
+        ></app-animal>
+        <div class="col-lg-4">
+          <small>
+            <p class="text-left break-word">{{animal[0].description}}</p>
+          </small>
+        </div>
+    </div>
+  </div>
+</div>

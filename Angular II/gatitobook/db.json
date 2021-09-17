@@ -25,7 +25,7 @@
       "comments": 12,
       "userId": 1,
       "email": "usuario1@exemplo.com",
-      "url": "https://www.purarteadesivos.com.br/wp-content/uploads/2016/11/adesivo-personalizado-pikachu-de-paredes-home-office-carro-sticker-pokemon-geek-nerd-pura-arte-adesivos.png"
+      "url": "../../../assets/cats/3.jpg"
     },
     {
       "id":2,
@@ -36,7 +36,7 @@
       "comments": 999,
       "userId": 1,
       "email": "usuario1@exemplo.com",
-      "url": "https://unite.pokemon.com/images/pokemon/lucario/stat/stat-lucario.png"
+      "url": "../../../assets/cats/2.jpg"
     },
     {
       "id":3,
@@ -45,9 +45,9 @@
       "allowComments": true,
       "likes": 650,
       "comments": 1499,
-      "userId": 2,
-      "url": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/006_f2.png",
-      "email": "usuario2@exemplo.com"
+      "userId": 1,
+      "url": "../../../assets/cats/4.jpg",
+      "email":"usuario1@exemplo.com"
     }
   ]
 }

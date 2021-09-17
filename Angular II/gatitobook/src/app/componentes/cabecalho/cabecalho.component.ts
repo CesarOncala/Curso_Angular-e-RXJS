@@ -13,6 +13,7 @@ export class CabecalhoComponent {
   constructor(private usuarioService: UsuarioService, private router: Router) {}
 
   logout() {
+    debugger;
     this.usuarioService.logout();
     this.router.navigate(['']);
   }

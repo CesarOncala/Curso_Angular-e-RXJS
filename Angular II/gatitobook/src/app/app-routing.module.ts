@@ -1,14 +1,25 @@
+import { LoginGuard } from './autenticacao/login.guard';
+import { AutenticacaoGuard } from './autenticacao/autenticacao.guard';
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes, CanLoad } from '@angular/router';
 
 const routes: Routes = [
-  {path:'', pathMatch:'full', redirectTo:'home'},
-  {path: 'home', loadChildren:()=> import('./home/home.module').then(o=> o.HomeModule)},
-  {path: 'animais', loadChildren:()=> import('./animais/animais.module').then(o=> o.AnimaisModule)}
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
+  {
+    path: 'home',
+    loadChildren: () => import('./home/home.module').then((o) => o.HomeModule),
+    canLoad: [LoginGuard],
+  },
+  {
+    path: 'animais',
+    loadChildren: () =>
+      import('./animais/animais.module').then((o) => o.AnimaisModule),
+     canLoad: [AutenticacaoGuard],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
