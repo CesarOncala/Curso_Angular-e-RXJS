@@ -5,6 +5,7 @@ import { UsuarioService } from 'src/app/autenticacao/usuario/usuario.service';
 import { Component, OnInit } from '@angular/core';
 import { Animais } from '../animais';
 import { Observable } from 'rxjs/internal/Observable';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-lista-animais',
@@ -12,21 +13,27 @@ import { Observable } from 'rxjs/internal/Observable';
   styleUrls: ['./lista-animais.component.css'],
 })
 export class ListaAnimaisComponent implements OnInit {
-  animais$!: Observable<Animais>;
+  //animais$!: Observable<Animais>;
+  animais!: Animais
 
   constructor(
-    private usuarioService: UsuarioService,
-    private animaisService: AnimaisService
-  ) {}
+    private activadedRoute: ActivatedRoute
+  ) // private usuarioService: UsuarioService,
+  // private animaisService: AnimaisService
+  {}
 
   ngOnInit(): void {
 
-   this.animais$ = this.usuarioService.retornaUsuario().pipe(
-      switchMap((user)=>{
-        const userEmail = user.email ?? "";
-        return this.animaisService.listaDoUsuario(userEmail)
-      })
-    )
 
+    this.activadedRoute.params.subscribe(result=>{
+      this.animais = this.activadedRoute.snapshot.data['animais'];
+    })
+
+    //  this.animais$ = this.usuarioService.retornaUsuario().pipe(
+    //     switchMap((user)=>{
+    //       const userEmail = user.email ?? "";
+    //       return this.animaisService.listaDoUsuario(userEmail)
+    //     })
+    //   )
   }
 }

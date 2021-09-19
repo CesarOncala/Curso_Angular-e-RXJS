@@ -1,14 +1,23 @@
 <div class="bg-white border" *ngIf="animal$ | async as animal">
   <div class="row">
-    <div class="col-lg-8 ">
-        <app-animal [url]="animal[0].url"
-        [descricao]="animal[0].description"
-        ></app-animal>
-        <div class="col-lg-4">
-          <small>
-            <p class="text-left break-word">{{animal[0].description}}</p>
-          </small>
-        </div>
+    <div class="col-lg-4">
+      <app-animal [url]="animal[0].url" [descricao]="animal[0].description"></app-animal>
+      <div class="col-lg-4">
+        <small>
+          <p class="text-left break-word">{{animal[0].description}}</p>
+          <i (click)="curtir()" class="fa fa-heart-o fa-2x mr-2 pull-left">{{animal[0].likes}}</i>
+          <i class="fa fa-comment-o fa-2x mr-2 ml-2">{{animal[0].comments}}</i>
+          <i (click)="excluir()" class="fa fa-trash-o fa-2x pull-right"></i>
+        </small>
+      </div>
     </div>
+    <div class="col-lg-4">
+      <app-comentarios [id]="animalid" *ngIf="animal[0].allowComments; else warning">
+      </app-comentarios>
+
+      <ng-template #warning>
+        <p>Usuário não pode comentar o animal</p>
+      </ng-template>
+  </div>
   </div>
 </div>
