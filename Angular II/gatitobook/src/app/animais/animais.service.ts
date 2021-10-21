@@ -14,7 +14,7 @@ const NOT_MODIFIED = '304';
   providedIn: 'root',
 })
 export class AnimaisService {
-  constructor(private http: HttpClient, private tokenService: TokenService) {}
+  constructor(private http: HttpClient, private tokenService: TokenService) { }
 
   listaDoUsuario(emailUsuario: string): Observable<Animais> {
     return this.http.get<Animais>(`${API}/animais?email=${emailUsuario}`);
@@ -41,7 +41,7 @@ export class AnimaisService {
     let resultRequest = await this.http
       .get<Animal>(`${API}/animais/${id}`)
       .toPromise();
-      resultRequest.likes++;
+    resultRequest.likes++;
 
     return this.http
       .put(`${API}/animais/${id}`, resultRequest, { observe: 'response' })
@@ -60,4 +60,17 @@ export class AnimaisService {
     //     })
     //   );
   }
+
+  upload(descricao: string, permiteComentario: boolean, arquivo: File) {
+
+      const formData = new FormData();
+      formData.append("description" , descricao)
+      formData.append("allowComments" , permiteComentario ? "true" : "false")
+      formData.append("imageFile", arquivo);
+
+      this.http.post(`${API}/photos/upload`, formData,{ observe: 'events', reportProgress: true})
+
+  }
+
+
 }
